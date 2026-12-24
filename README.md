@@ -20,6 +20,24 @@ python -m http.server 8080
 
 Then open `http://localhost:8080` in your browser.
 
+## Build an Android APK
+
+The installable Android app is the native Jetpack Compose implementation in [`native/`](./native/).
+It is offline-first (Room + DataStore) with an optional family-scoped Firebase sync adapter
+in [`native/firebase/`](./native/firebase/). Requires JDK 17+ and Android SDK platform 34.
+
+```powershell
+$env:ANDROID_HOME = "C:\Users\samuktha\ArtiRoti-tools\android-sdk"
+& "C:\Users\samuktha\ArtiRoti-tools\gradle\gradle-8.7\bin\gradle.bat" -p native assembleRelease bundleRelease
+```
+
+The signed release APK is written to `native/app/build/outputs/apk/release/app-release.apk`
+and the Play Store AAB to `native/app/build/outputs/bundle/release/app-release.aab`.
+Do not commit `native/local.properties` or `native/release/autiroutine.jks`.
+
+For the browser/PWA version, serve this folder statically (e.g. `python -m http.server 8080`),
+or deploy it to Vercel as described below.
+
 ## Deploy to Vercel
 
 1. Push this `autiroutine/` folder to your GitHub repository under [`github.com/samuktha25bsccs-sudo`](https://github.com/samuktha25bsccs-sudo).
