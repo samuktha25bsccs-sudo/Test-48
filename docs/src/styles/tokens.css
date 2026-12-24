@@ -1,0 +1,134 @@
+/* ============================================================================
+   Autiroutine — Sensory-Friendly Design Tokens
+   Calm, predictable, warm neutral surfaces with muted nature-inspired accents.
+   ============================================================================ */
+
+:root {
+  /* Typography */
+  --font-display: 'Fredoka', 'Nunito', ui-rounded, 'Segoe UI', system-ui, sans-serif;
+  --font-body: 'Nunito', ui-rounded, 'Segoe UI', system-ui, sans-serif;
+
+  /* Calm Light Palette */
+  --bg: #faf8f5;
+  --bg-subtle: #f2eee8;
+  --surface: #ffffff;
+  --surface-elevated: #fffdfa;
+  --surface-muted: #f5f2ec;
+
+  --text: #1f2d2c;
+  --text-secondary: #4e615f;
+  --text-muted: #768886;
+
+  --border: #e4ddd2;
+  --border-strong: #cfc5b6;
+
+  /* Muted Sage / Teal Primary */
+  --primary: #2d7d7a;
+  --primary-hover: #246865;
+  --primary-soft: #e2f1ef;
+  --primary-contrast: #ffffff;
+
+  /* Supporting Semantic Accents */
+  --sky: #4f86b5;
+  --sky-soft: #e4eff8;
+
+  --sage: #4a9268;
+  --sage-soft: #e2f1e8;
+
+  --honey: #d8962e;
+  --honey-dark: #9e6814;
+  --honey-soft: #fbf0d9;
+
+  --peach: #d27358;
+  --peach-soft: #fae8e2;
+
+  --lavender: #6e6ea8;
+  --lavender-soft: #ececf6;
+
+  /* Radii */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-xl: 28px;
+  --radius-pill: 999px;
+
+  /* Gentle Shadows */
+  --shadow-sm: 0 2px 8px rgba(31, 45, 44, 0.05);
+  --shadow-md: 0 8px 24px rgba(31, 45, 44, 0.07);
+  --shadow-lg: 0 16px 40px rgba(31, 45, 44, 0.11);
+
+  /* Motion */
+  --ease-calm: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-base: 260ms;
+
+  /* Focus ring */
+  --focus-ring: 0 0 0 3px rgba(45, 125, 122, 0.35);
+
+  /* Layout */
+  --max-width: 1120px;
+  --header-height: 72px;
+  --bottom-nav-height: 72px;
+}
+
+/* Calm Dark (Night / Low-Light Sensory) Palette */
+[data-theme='dark'] {
+  --bg: #141a1e;
+  --bg-subtle: #192127;
+  --surface: #1e282e;
+  --surface-elevated: #243038;
+  --surface-muted: #1b242a;
+
+  --text: #eef3f2;
+  --text-secondary: #b6c5c3;
+  --text-muted: #849694;
+
+  --border: #2e3c45;
+  --border-strong: #3f505b;
+
+  --primary: #52aba7;
+  --primary-hover: #64bbb7;
+  --primary-soft: #1b3636;
+  --primary-contrast: #0f1b1a;
+
+  --sky: #74a9d8;
+  --sky-soft: #1d2f3f;
+
+  --sage: #6bb589;
+  --sage-soft: #1c3327;
+
+  --honey: #e8b04f;
+  --honey-dark: #f2c873;
+  --honey-soft: #382c16;
+
+  --peach: #e48e74;
+  --peach-soft: #3a241e;
+
+  --lavender: #9898d4;
+  --lavender-soft: #26263d;
+
+  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.28);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 20px 44px rgba(0, 0, 0, 0.45);
+  --focus-ring: 0 0 0 3px rgba(82, 171, 167, 0.45);
+}
+
+/* Reduced Motion Mode (user toggle or OS preference) */
+[data-motion='reduced'] *,
+[data-motion='reduced'] *::before,
+[data-motion='reduced'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root:not([data-motion='full']) *,
+  :root:not([data-motion='full']) *::before,
+  :root:not([data-motion='full']) *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
