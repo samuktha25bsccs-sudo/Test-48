@@ -35,7 +35,7 @@ if (-not $release) {
     $body = @{
         tag_name         = $Tag
         name             = "Autiroutine $Tag"
-        body             = "Signed Android APK for Autiroutine — a calm visual daily routine app for autistic children and caregivers."
+        body             = "Signed Android APK for Autiroutine: a calm visual daily routine app for autistic children and caregivers."
         draft            = $false
         prerelease       = $false
     } | ConvertTo-Json
