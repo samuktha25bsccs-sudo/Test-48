@@ -1,0 +1,11 @@
+{
+  "name": "autiroutine",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Visual daily schedules with picture cards, step-by-step checklists, transition countdown timers, and gentle rewards for autistic children and their caregivers.",
+  "type": "module",
+  "scripts": {
+    "start": "npx --yes serve .",
+    "check": "node --check src/app.js"
+  }
+}

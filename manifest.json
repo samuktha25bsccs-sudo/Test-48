@@ -1,0 +1,17 @@
+{
+  "name": "Autiroutine",
+  "short_name": "Autiroutine",
+  "description": "Visual daily schedules, picture cards, countdown timers, and rewards for autistic children and their caregivers.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#faf8f5",
+  "theme_color": "#2d7d7a",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
