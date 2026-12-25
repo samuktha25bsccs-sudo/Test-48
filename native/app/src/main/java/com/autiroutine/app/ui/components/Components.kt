@@ -22,66 +22,48 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.autiroutine.app.R
 import com.autiroutine.app.data.model.PictureIconKey
 import com.autiroutine.app.ui.theme.AppTheme
 
-/** Friendly routine-themed Autiroutine logo: soft pastel blue, lavender, mint and light yellow. */
+/** Friendly routine-themed AutiRoutine logo using soft pastel blue, lavender, mint and light yellow. */
 @Composable
-fun AutiroutineLogo(modifier: Modifier = Modifier, animated: Boolean = false) {
+fun AutiroutineLogo(modifier: Modifier = Modifier, animated: Boolean = false, size: Dp = 152.dp) {
     val infinite = rememberInfiniteTransition(label = "logo")
     val scale by if (animated) infinite.animateFloat(
-        initialValue = 0.94f,
-        targetValue = 1.04f,
-        animationSpec = infiniteRepeatable(tween(1100, easing = FastOutSlowInEasing), RepeatMode.Reverse),
+        initialValue = 0.96f,
+        targetValue = 1.03f,
+        animationSpec = infiniteRepeatable(tween(1200, easing = FastOutSlowInEasing), RepeatMode.Reverse),
         label = "pulse"
     ) else remember { mutableFloatStateOf(1f) }
 
     val c = AppTheme.colors
     Box(
         modifier
-            .size(150.dp)
-            .clip(RoundedCornerShape(42.dp))
-            .background(c.primary)
-            .border(2.dp, c.primaryDark.copy(alpha = 0.25f), RoundedCornerShape(42.dp)),
+            .size(size)
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
+            .clip(RoundedCornerShape(size * 0.27f))
+            .background(c.surface)
+            .border(2.dp, c.primaryDark.copy(alpha = 0.20f), RoundedCornerShape(size * 0.27f)),
         contentAlignment = Alignment.Center
     ) {
-        Canvas(Modifier.size(132.dp * scale)) {
-            val w = size.width
-            val h = size.height
-            // Soft mint hill
-            drawCircle(color = c.mint, radius = w * 0.34f, center = Offset(w * 0.22f, h * 0.78f))
-            // Lavender routine card
-            drawRoundRect(
-                color = c.lavender,
-                topLeft = Offset(w * 0.22f, h * 0.18f),
-                size = Size(w * 0.56f, h * 0.66f),
-                cornerRadius = androidx.compose.ui.geometry.CornerRadius(18.dp.toPx())
-            )
-            // Yellow smiling sun / clock face
-            drawCircle(color = c.yellow, radius = w * 0.24f, center = Offset(w * 0.5f, h * 0.44f))
-            // Checklist ticks on the card
-            val tickColor = c.primaryDark
-            drawLine(tickColor, Offset(w * 0.34f, h * 0.72f), Offset(w * 0.38f, h * 0.76f), 4.dp.toPx())
-            drawLine(tickColor, Offset(w * 0.38f, h * 0.76f), Offset(w * 0.46f, h * 0.67f), 4.dp.toPx())
-            drawLine(tickColor, Offset(w * 0.52f, h * 0.72f), Offset(w * 0.68f, h * 0.72f), 4.dp.toPx())
-            drawCircle(color = c.primaryDark, radius = 3.dp.toPx(), center = Offset(w * 0.42f, h * 0.41f))
-            drawCircle(color = c.primaryDark, radius = 3.dp.toPx(), center = Offset(w * 0.58f, h * 0.41f))
-            drawArc(
-                color = c.primaryDark,
-                startAngle = 20f,
-                sweepAngle = 140f,
-                useCenter = false,
-                topLeft = Offset(w * 0.41f, h * 0.43f),
-                size = Size(w * 0.18f, h * 0.12f),
-                style = Stroke(3.dp.toPx())
-            )
-        }
+        Image(
+            painter = painterResource(id = R.drawable.autiroutine_logo),
+            contentDescription = "AutiRoutine Logo",
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(size * 0.27f))
+        )
     }
 }
 
@@ -93,14 +75,17 @@ fun BrandHeader(modifier: Modifier = Modifier) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        Box(
-            Modifier.size(40.dp).clip(RoundedCornerShape(13.dp)).background(c.primary),
-            contentAlignment = Alignment.Center
-        ) {
-            Text("🌈", fontSize = 22.sp)
-        }
+        Image(
+            painter = painterResource(id = R.drawable.autiroutine_logo),
+            contentDescription = "AutiRoutine",
+            contentScale = ContentScale.Crop,
+            modifier = Modifier
+                .size(42.dp)
+                .clip(RoundedCornerShape(13.dp))
+                .border(1.5.dp, c.border, RoundedCornerShape(13.dp))
+        )
         Column {
-            Text("Autiroutine", style = MaterialTheme.typography.titleMedium, color = c.text, fontWeight = FontWeight.ExtraBold)
+            Text("AutiRoutine", style = MaterialTheme.typography.titleMedium, color = c.text, fontWeight = FontWeight.ExtraBold)
             Text("My Day, My Way", style = MaterialTheme.typography.bodySmall, color = c.textSoft)
         }
     }

@@ -503,10 +503,10 @@ function renderHeader() {
     <header class="app-header">
       <div class="header-inner">
         <a href="#schedule" class="brand" data-action="go-home">
-          <img src="./icon.svg" alt="Autiroutine logo" class="brand-mark" />
+          <img src="./autiroutine_logo.jpg" alt="AutiRoutine logo" class="brand-mark" />
           <div>
-            <div class="brand-name">Autiroutine</div>
-            <div class="brand-sub">Visual Daily Schedules</div>
+            <div class="brand-name">AutiRoutine</div>
+            <div class="brand-sub">My Day, My Way</div>
           </div>
         </a>
 

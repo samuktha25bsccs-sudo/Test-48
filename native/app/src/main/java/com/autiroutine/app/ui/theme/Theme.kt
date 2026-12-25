@@ -23,9 +23,12 @@ fun AutiroutineTheme(
     content: @Composable () -> Unit
 ) {
     val palette = when {
-        highContrast -> HighContrast
+        highContrast || themeName == "high_contrast" -> HighContrast
         themeName == "dark" || themeName == "calm_dark" -> CalmDark
-        themeName == "high_contrast" -> HighContrast
+        themeName == "lavender" -> SoftLavender
+        themeName == "mint" -> MintBreeze
+        themeName == "pink" -> SoftPink
+        themeName == "yellow" -> SunnyYellow
         else -> PastelLight
     }
     val scheme = if (palette == CalmDark) {

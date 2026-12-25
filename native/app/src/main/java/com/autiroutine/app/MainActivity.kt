@@ -114,14 +114,17 @@ fun AutiroutineApp(vm: MainViewModel) {
 
     NavHost(navController = nav, startDestination = Dest.SPLASH) {
         composable(Dest.SPLASH) {
-            SplashScreen(onFinished = {
-                val next = when {
-                    !settings.onboardingDone -> Dest.ONBOARDING
-                    settings.sessionUserId > 0 -> Dest.PARENT
-                    else -> Dest.LOGIN
+            SplashScreen(
+                reducedMotion = settings.reducedMotion,
+                onFinished = {
+                    val next = when {
+                        !settings.onboardingDone -> Dest.ONBOARDING
+                        settings.sessionUserId > 0 -> Dest.PARENT
+                        else -> Dest.LOGIN
+                    }
+                    nav.navigate(next) { popUpTo(Dest.SPLASH) { inclusive = true } }
                 }
-                nav.navigate(next) { popUpTo(Dest.SPLASH) { inclusive = true } }
-            })
+            )
         }
         composable(Dest.ONBOARDING) {
             OnboardingScreen(onComplete = {

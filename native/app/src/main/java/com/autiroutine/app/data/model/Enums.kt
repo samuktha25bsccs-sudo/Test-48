@@ -11,6 +11,37 @@ enum class RoutinePeriod(val label: String, val icon: String, val order: Int) {
     }
 }
 
+enum class ActivityCategory(val label: String, val icon: String) {
+    ALL("All", "✨"),
+    FOOD("Food", "🍎"),
+    SCHOOL("School", "📚"),
+    PLAY("Play", "🧸"),
+    HYGIENE("Hygiene", "🧼"),
+    SLEEP("Sleep", "🌙");
+
+    companion object {
+        fun classify(iconKey: String, title: String, description: String = ""): ActivityCategory {
+            val text = "$title $description".lowercase()
+            return when {
+                iconKey == PictureIconKey.EAT.name ||
+                    listOf("eat", "breakfast", "lunch", "dinner", "snack", "food", "water", "drink", "meal").any { it in text } -> FOOD
+                iconKey == PictureIconKey.STUDY.name ||
+                    listOf("school", "study", "homework", "read", "book", "bag", "backpack", "class", "learn").any { it in text } -> SCHOOL
+                iconKey == PictureIconKey.PLAY.name ||
+                    listOf("play", "toy", "game", "park", "swing", "outdoor", "draw", "art", "music", "break", "tidy").any { it in text } -> PLAY
+                iconKey == PictureIconKey.BRUSH_TEETH.name ||
+                    iconKey == PictureIconKey.BATH.name ||
+                    iconKey == PictureIconKey.DRESS.name ||
+                    listOf("brush", "teeth", "bath", "wash", "soap", "hand", "toilet", "potty", "shower", "dress", "clothes", "pajama").any { it in text } -> HYGIENE
+                iconKey == PictureIconKey.SLEEP.name ||
+                    iconKey == PictureIconKey.WAKE_UP.name ||
+                    listOf("sleep", "bed", "wake", "nap", "night", "rest", "story", "lights", "screen").any { it in text } -> SLEEP
+                else -> ALL
+            }
+        }
+    }
+}
+
 enum class PictureIconKey(val label: String, val glyph: String, val tint: String) {
     WAKE_UP("Waking Up", "⏰", "#FFF3C4"),
     BRUSH_TEETH("Brushing Teeth", "🪥", "#DCEEFF"),

@@ -8,42 +8,42 @@
   --font-display: 'Fredoka', 'Nunito', ui-rounded, 'Segoe UI', system-ui, sans-serif;
   --font-body: 'Nunito', ui-rounded, 'Segoe UI', system-ui, sans-serif;
 
-  /* Calm Light Palette */
-  --bg: #faf8f5;
-  --bg-subtle: #f2eee8;
+  /* Calm Pastel Palette (Blue, Lavender, Mint, Yellow, Pink) */
+  --bg: #f7faff;
+  --bg-subtle: #f0f4fc;
   --surface: #ffffff;
-  --surface-elevated: #fffdfa;
-  --surface-muted: #f5f2ec;
+  --surface-elevated: #fcfdff;
+  --surface-muted: #f2f5fb;
 
-  --text: #1f2d2c;
-  --text-secondary: #4e615f;
-  --text-muted: #768886;
+  --text: #1e293b;
+  --text-secondary: #54657c;
+  --text-muted: #728299;
 
-  --border: #e4ddd2;
-  --border-strong: #cfc5b6;
+  --border: #d9e3f2;
+  --border-strong: #c4d2e6;
 
-  /* Muted Sage / Teal Primary */
-  --primary: #2d7d7a;
-  --primary-hover: #246865;
-  --primary-soft: #e2f1ef;
+  /* Pastel Blue Primary */
+  --primary: #3b7dd8;
+  --primary-hover: #2f6bc0;
+  --primary-soft: #dceeff;
   --primary-contrast: #ffffff;
 
-  /* Supporting Semantic Accents */
-  --sky: #4f86b5;
-  --sky-soft: #e4eff8;
+  /* Supporting Pastel Accents */
+  --sky: #3b7dd8;
+  --sky-soft: #dceeff;
 
-  --sage: #4a9268;
-  --sage-soft: #e2f1e8;
+  --sage: #2d9b76;
+  --sage-soft: #d8f5e8;
 
-  --honey: #d8962e;
-  --honey-dark: #9e6814;
-  --honey-soft: #fbf0d9;
+  --honey: #f3c859;
+  --honey-dark: #8f6510;
+  --honey-soft: #fff5d6;
 
-  --peach: #d27358;
-  --peach-soft: #fae8e2;
+  --peach: #c76285;
+  --peach-soft: #ffe5ee;
 
-  --lavender: #6e6ea8;
-  --lavender-soft: #ececf6;
+  --lavender: #6e56c2;
+  --lavender-soft: #e8deff;
 
   /* Radii */
   --radius-sm: 10px;

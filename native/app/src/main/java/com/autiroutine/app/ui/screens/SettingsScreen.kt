@@ -1,5 +1,6 @@
 package com.autiroutine.app.ui.screens
 
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -46,8 +47,19 @@ fun SettingsScreen(
 
             SectionTitle("Appearance & Accessibility", "Comfortable for every child")
             Text("Theme", style = MaterialTheme.typography.titleMedium, color = c.text)
-            Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                listOf("light" to "Light", "dark" to "Calm Dark", "high_contrast" to "High Contrast").forEach { (id, label) ->
+            Row(
+                modifier = Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                listOf(
+                    "light" to "💙 Blue",
+                    "lavender" to "💜 Lavender",
+                    "mint" to "💚 Mint",
+                    "pink" to "💗 Pink",
+                    "yellow" to "💛 Yellow",
+                    "dark" to "🌙 Calm Dark",
+                    "high_contrast" to "⬛ High Contrast"
+                ).forEach { (id, label) ->
                     SectionChip(label, draft.themeName == id) { commit { it.copy(themeName = id) } }
                 }
             }
